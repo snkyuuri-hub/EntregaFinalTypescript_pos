@@ -1,7 +1,7 @@
-import sequelize from "../config/database.js";
-import Book from "./book/Book.js";
-import Publisher from "./publishers/Publisher.js";
-import User from "./user/user.js";
+import sequelize from "../config/database";
+import Book from "./book/Book";
+import Publisher from "./publishers/Publisher";
+import User from "./user/User";
 
 Book.hasMany(Publisher, {
   foreignKey: {
@@ -28,6 +28,9 @@ sequelize
   })
   .then(() => {
     console.log("Todas as tabelas foram sincronizadas com sucesso.");
+  })
+  .catch((error: unknown) => {
+    console.error("Erro ao sincronizar tabelas:", error);
   });
 
 export default {

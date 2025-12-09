@@ -1,13 +1,13 @@
 import { MercadoPagoConfig } from "mercadopago";
 
-const mercadoPagoConfig = (): MercadoPagoConfig | boolean => {
+const mercadoPagoConfig = (): MercadoPagoConfig | null => {
   const MERCADO_PAGO_TOKEN = process.env.MERCADO_PAGO_TOKEN;
+
   if (!MERCADO_PAGO_TOKEN) {
-    return false;
+    return null; 
   }
 
-  const client = new MercadoPagoConfig({ accessToken: MERCADO_PAGO_TOKEN });
-  return client;
+  return new MercadoPagoConfig({ accessToken: MERCADO_PAGO_TOKEN });
 };
 
 export default mercadoPagoConfig;

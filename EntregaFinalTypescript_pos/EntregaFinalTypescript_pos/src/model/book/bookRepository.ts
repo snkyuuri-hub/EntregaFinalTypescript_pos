@@ -1,4 +1,4 @@
-import Book from "./book"; 
+import Book from "./Book"; 
 import BookModelInterface from "./interface/BookModelInterface";
 
 const create = async (
